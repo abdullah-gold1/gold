@@ -6,48 +6,51 @@
 <title>أسعار الذهب | أبو هند</title>
 <meta name="description" content="أسعار الذهب اليوم في السعودية بالريال: الأونصة وعيارات 24 و22 و21 و18 والجنيه الذهب والجنيه السعودي الجديد البنفسجي والفضة، مع حاسبة ذهب وحاسبة زكاة.">
 <style>
-  :root{--gold:#c9a227;--gold2:#f5d76e;--bg:#111008;--card:#1d1a10;--line:#3a331c;--text:#f7f1dd;--muted:#b8ad8a;--green:#0a7a3d}
+  :root{--gold:#c9a227;--gold2:#8a5a00;--gold3:#b8860b;--bg:#fffdf7;--card:#ffffff;--cream:#fff8e6;--line:#ecd9a0;--text:#5c4300;--muted:#8a7648;--green:#0a7a3d}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#3a2f0e,var(--bg));color:var(--text);min-height:100vh}
-  .ticker{background:var(--green);color:#fff;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 520px at 50% -10%,#fff0bd 0,var(--bg) 58%);color:var(--text);min-height:100vh}
+  .ticker{background:linear-gradient(90deg,#075c2e,var(--green),#075c2e);color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:700;box-shadow:0 2px 10px rgba(10,122,61,.25)}
   .ticker-track{display:inline-block;padding-inline-start:100%;animation:scroll 30s linear infinite}
   @keyframes scroll{to{transform:translateX(100%)}}
   .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
-  header{text-align:center;padding:18px 0 6px}
-  h1{margin:0;font-size:34px;color:var(--gold2)}
+  header{text-align:center;padding:24px 18px 20px;background:linear-gradient(180deg,#ffffff,var(--cream));border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px rgba(184,134,11,.14)}
+  h1{margin:0;font-size:36px;color:var(--gold2);letter-spacing:.2px}
+  .ornament{color:var(--gold);font-size:15px;letter-spacing:8px;margin:8px 0 2px}
   .sub{color:var(--muted);margin-top:6px}
-  .contact{margin-top:10px;font-size:19px;font-weight:700}
-  .contact a{color:var(--gold2);text-decoration:none;direction:ltr;display:inline-block}
-  .hero{background:linear-gradient(160deg,#2b2410,var(--card));border:1px solid var(--gold);border-radius:20px;padding:26px;text-align:center;margin:20px 0}
-  .hero .label{color:var(--muted);font-size:17px}
-  .hero .price{font-size:56px;font-weight:800;color:var(--gold2);line-height:1.15}
-  .hero .unit{color:var(--muted)}
-  .rows{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.28)}
-  .rows-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(135deg,#332a12,#211c0e);border-bottom:1px solid var(--gold)}
+  .contact{margin-top:12px;font-size:19px;font-weight:700;color:var(--text)}
+  .contact a{color:var(--gold2);text-decoration:none;direction:ltr;display:inline-block;border-bottom:2px solid var(--gold);padding-bottom:1px}
+  .hero{background:linear-gradient(160deg,#fff3cf,#ffffff 62%);border:2px solid var(--gold);border-radius:22px;padding:26px;text-align:center;margin:18px 0;box-shadow:0 16px 38px rgba(184,134,11,.18)}
+  .hero .label{color:var(--muted);font-size:17px;font-weight:700}
+  .hero .price{font-size:56px;font-weight:800;color:var(--gold2);line-height:1.15;font-variant-numeric:tabular-nums}
+  .hero .unit{color:var(--muted);font-weight:700}
+  .rows{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 16px 38px rgba(184,134,11,.15)}
+  .rows-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(135deg,#f7e7b4,#fff6da);border-bottom:2px solid var(--gold)}
   .rows-head h2{margin:0;font-size:22px}
-  .rows-head span{color:var(--muted);font-size:13px;white-space:nowrap}
-  .prow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line)}
-  .prow:nth-child(even){background:rgba(255,255,255,.025)}
+  .rows-head span{color:var(--gold2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+  .prow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid #f0dfae;background:#fff}
+  .prow:nth-child(even){background:#fffaf0}
   .prow:last-child{border-bottom:0}
-  .prow .label{color:var(--text);font-size:17px;line-height:1.45}
-  .prow .label small{color:var(--muted);display:block;font-size:13px;margin-top:2px}
+  .prow .label{color:var(--text);font-size:17px;line-height:1.45;font-weight:600}
+  .prow .label small{color:var(--muted);display:block;font-size:13px;margin-top:2px;font-weight:500}
   .prow .val{text-align:left;white-space:nowrap;direction:ltr}
   .prow .price{font-size:24px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
-  .prow .unit{color:var(--muted);font-size:13px}
-  .prow.purple{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(76,29,149,.16));box-shadow:inset 4px 0 0 #a855f7}
-  .prow.purple .price{color:#d8b4fe}
-  .prow.purple .label{color:#f3e8ff;font-weight:700}
-  .prow.purple .label small{color:#d8b4fe}
-  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+  .prow .unit{color:var(--muted);font-size:13px;font-weight:700}
+  .prow.purple{background:linear-gradient(135deg,#f3e8ff,#faf5ff);box-shadow:inset 5px 0 0 #9333ea}
+  .prow.purple .price{color:#7c3aed}
+  .prow.purple .label{color:#581c87;font-weight:800}
+  .prow.purple .label small{color:#7c3aed}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 10px 28px rgba(184,134,11,.11)}
   h2{margin:0 0 14px;color:var(--gold2);font-size:22px}
-  label{display:block;color:var(--muted);margin:10px 0 4px}
-  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#141109;color:var(--text);font-size:17px}
+  section h2{border-inline-start:5px solid var(--gold);padding-inline-start:10px}
+  label{display:block;color:var(--muted);margin:10px 0 4px;font-weight:700}
+  input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fffdf7;color:var(--text);font-size:17px;outline:none}
+  input:focus,select:focus{border-color:var(--gold3);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .result{font-size:24px;font-weight:800;text-align:center;margin-top:16px;color:var(--gold2)}
-  button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:12px;background:var(--gold);color:#1a1503;font-size:17px;font-weight:800;cursor:pointer}
-  button:active{opacity:.85}
+  button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#d4af37,var(--gold3));color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(184,134,11,.28)}
+  button:active{opacity:.88}
   .note{color:var(--muted);text-align:center;margin-top:18px;line-height:1.8;font-size:14px}
-  .err{color:#ff9c9c;text-align:center}
+  .err{color:#b42318;text-align:center;font-weight:700}
   @media(max-width:560px){.hero .price{font-size:42px}.row{grid-template-columns:1fr}.prow{padding:14px}.prow .label{font-size:16px}.prow .price{font-size:21px}.rows-head{padding:14px}.rows-head h2{font-size:20px}}
 </style>
 </head>
@@ -56,6 +59,7 @@
 <div class="wrap">
   <header>
     <h1>أسعار الذهب</h1>
+    <div class="ornament">◆ ✦ ◆</div>
     <div class="sub">أبو هند · الأسعار بالريال السعودي · تتحدث كل 30 ثانية</div>
     <div class="contact">أبو هند للتواصل واتساب: <a href="https://wa.me/966570579996" target="_blank" rel="noopener">0570579996</a></div>
     <div class="sub" id="updated">جارٍ التحديث…</div>

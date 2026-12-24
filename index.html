@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسعار الذهب | أبو هند</title>
+<meta name="description" content="أسعار الذهب اليوم في السعودية بالريال: الأونصة وعيارات 24 و22 و21 و18 والجنيه الذهب والفضة، مع حاسبة ذهب وحاسبة زكاة.">
+<style>
+  :root{--gold:#c9a227;--gold2:#f5d76e;--bg:#111008;--card:#1d1a10;--line:#3a331c;--text:#f7f1dd;--muted:#b8ad8a;--green:#0a7a3d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#3a2f0e,var(--bg));color:var(--text);min-height:100vh}
+  .ticker{background:var(--green);color:#fff;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}
+  .ticker-track{display:inline-block;padding-inline-start:100%;animation:scroll 30s linear infinite}
+  @keyframes scroll{to{transform:translateX(100%)}}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;padding:18px 0 6px}
+  h1{margin:0;font-size:34px;color:var(--gold2)}
+  .sub{color:var(--muted);margin-top:6px}
+  .hero{background:linear-gradient(160deg,#2b2410,var(--card));border:1px solid var(--gold);border-radius:20px;padding:26px;text-align:center;margin:20px 0}
+  .hero .label{color:var(--muted);font-size:17px}
+  .hero .price{font-size:56px;font-weight:800;color:var(--gold2);line-height:1.15}
+  .hero .unit{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .card .label{color:var(--muted)}
+  .card .price{font-size:28px;font-weight:800;margin-top:6px}
+  .card .unit{color:var(--muted);font-size:14px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+  h2{margin:0 0 14px;color:var(--gold2);font-size:22px}
+  label{display:block;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#141109;color:var(--text);font-size:17px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .result{font-size:24px;font-weight:800;text-align:center;margin-top:16px;color:var(--gold2)}
+  button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:12px;background:var(--gold);color:#1a1503;font-size:17px;font-weight:800;cursor:pointer}
+  button:active{opacity:.85}
+  .note{color:var(--muted);text-align:center;margin-top:18px;line-height:1.8;font-size:14px}
+  .err{color:#ff9c9c;text-align:center}
+  @media(max-width:560px){.hero .price{font-size:42px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ticker"><div class="ticker-track" id="ticker">جارٍ تحميل الأسعار…</div></div>
+<div class="wrap">
+  <header>
+    <h1>أسعار الذهب</h1>
+    <div class="sub">أبو هند · الأسعار بالريال السعودي · تتحدث كل دقيقة</div>
+    <div class="sub" id="updated">جارٍ التحديث…</div>
+  </header>
+
+  <div class="hero">
+    <div class="label">غرام الذهب الصافي عيار 24</div>
+    <div class="price" id="g24">—</div>
+    <div class="unit">ريال سعودي</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label">أونصة الذهب عالميًا</div><div class="price" id="ounceUsd">—</div><div class="unit">دولار أمريكي</div></div>
+    <div class="card"><div class="label">أونصة الذهب بالريال</div><div class="price" id="ounceSar">—</div><div class="unit">ريال سعودي</div></div>
+    <div class="card"><div class="label">غرام عيار 22</div><div class="price" id="g22">—</div><div class="unit">ريال سعودي</div></div>
+    <div class="card"><div class="label">غرام عيار 21</div><div class="price" id="g21">—</div><div class="unit">ريال سعودي</div></div>
+    <div class="card"><div class="label">غرام عيار 18</div><div class="price" id="g18">—</div><div class="unit">ريال سعودي</div></div>
+    <div class="card"><div class="label">الجنيه الذهب (8 غرام عيار 21)</div><div class="price" id="pound">—</div><div class="unit">ريال سعودي</div></div>
+    <div class="card"><div class="label">أونصة الفضة عالميًا</div><div class="price" id="silverUsd">—</div><div class="unit">دولار أمريكي</div></div>
+    <div class="card"><div class="label">غرام الفضة الصافي</div><div class="price" id="silverGram">—</div><div class="unit">ريال سعودي</div></div>
+  </div>
+  <p class="err" id="error"></p>
+
+  <section>
+    <h2>حاسبة الذهب</h2>
+    <div class="row">
+      <div><label for="calcGrams">الوزن بالغرام</label><input id="calcGrams" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 10"></div>
+      <div><label for="calcKarat">العيار</label>
+        <select id="calcKarat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option></select></div>
+    </div>
+    <div class="result" id="calcResult">—</div>
+  </section>
+
+  <section>
+    <h2>حاسبة زكاة الذهب</h2>
+    <div class="row">
+      <div><label for="zakatGrams">الوزن بالغرام</label><input id="zakatGrams" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 100"></div>
+      <div><label for="zakatKarat">العيار</label>
+        <select id="zakatKarat"><option value="24" selected>24</option><option value="22">22</option><option value="21">21</option><option value="18">18</option></select></div>
+    </div>
+    <div class="result" id="zakatResult">—</div>
+    <div class="note">النصاب 85 غرامًا من الذهب الصافي، والزكاة 2.5% إذا حال عليه الحول.</div>
+  </section>
+
+  <section>
+    <h2>رسالة الأسعار اليومية</h2>
+    <button id="copyBtn" type="button">نسخ رسالة الأسعار للواتساب</button>
+    <div class="note" id="copyMsg"></div>
+  </section>
+
+  <p class="note">الأسعار استرشادية من السعر العالمي، ولا تشمل المصنعية أو ربح المحل أو الضريبة.<br>
+  سعر الصرف المستخدم: 1 دولار = 3.75 ريال.</p>
+</div>
+
+<script>
+const SAR = 3.75, TROY = 31.1034768;
+let P = null;
+const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $ = id => document.getElementById(id);
+
+async function load(){
+  try{
+    const [au, ag] = await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
+      fetch('https://api.gold-api.com/price/XAG').then(r=>r.json())
+    ]);
+    const ounce = au.price, silver = ag.price;
+    const g24 = ounce * SAR / TROY;
+    P = {ounce, silver, g24, g22:g24*22/24, g21:g24*21/24, g18:g24*18/24,
+         pound:g24*21/24*8, ounceSar:ounce*SAR, silverGram:silver*SAR/TROY};
+    $('g24').textContent = fmt(P.g24);
+    $('ounceUsd').textContent = '$' + fmt(P.ounce);
+    $('ounceSar').textContent = fmt(P.ounceSar);
+    $('g22').textContent = fmt(P.g22);
+    $('g21').textContent = fmt(P.g21);
+    $('g18').textContent = fmt(P.g18);
+    $('pound').textContent = fmt(P.pound);
+    $('silverUsd').textContent = '$' + fmt(P.silver);
+    $('silverGram').textContent = fmt(P.silverGram);
+    const t = new Date().toLocaleTimeString('ar-SA',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit'});
+    $('updated').textContent = 'آخر تحديث: ' + t + ' بتوقيت الرياض';
+    $('ticker').textContent =
+      `عيار 24: ${fmt(P.g24)} ريال · الأونصة: $${fmt(P.ounce)} · عيار 22: ${fmt(P.g22)} ريال · ` +
+      `عيار 21: ${fmt(P.g21)} ريال · عيار 18: ${fmt(P.g18)} ريال · الجنيه: ${fmt(P.pound)} ريال · ` +
+      `الفضة: $${fmt(P.silver)} · آخر تحديث ${t}`;
+    $('error').textContent = '';
+    calc(); zakat();
+  }catch(e){
+    $('error').textContent = 'تعذر جلب الأسعار الآن، بنحاول مرة ثانية بعد دقيقة.';
+  }
+}
+function gramPrice(k){ return P ? P.g24 * k / 24 : 0; }
+function calc(){
+  const g = parseFloat($('calcGrams').value), k = parseFloat($('calcKarat').value);
+  $('calcResult').textContent = (P && g > 0) ? fmt(g * gramPrice(k)) + ' ريال' : '—';
+}
+function zakat(){
+  const g = parseFloat($('zakatGrams').value), k = parseFloat($('zakatKarat').value);
+  if(!P || !(g > 0)){ $('zakatResult').textContent = '—'; return; }
+  const pure = g * k / 24;
+  $('zakatResult').textContent = pure >= 85
+    ? 'الزكاة: ' + fmt(g * gramPrice(k) * 0.025) + ' ريال'
+    : 'لم يبلغ النصاب (الصافي ' + fmt(pure) + ' غرام من 85)';
+}
+['calcGrams','calcKarat'].forEach(id => $(id).addEventListener('input', calc));
+['zakatGrams','zakatKarat'].forEach(id => $(id).addEventListener('input', zakat));
+$('copyBtn').addEventListener('click', async () => {
+  if(!P) return;
+  const d = new Date().toLocaleDateString('ar-SA',{timeZone:'Asia/Riyadh'});
+  const msg = `أسعار الذهب اليوم ${d}\nالأونصة: $${fmt(P.ounce)}\nعيار 24: ${fmt(P.g24)} ريال\n` +
+    `عيار 22: ${fmt(P.g22)} ريال\nعيار 21: ${fmt(P.g21)} ريال\nعيار 18: ${fmt(P.g18)} ريال\n` +
+    `الجنيه الذهب: ${fmt(P.pound)} ريال\nالفضة: $${fmt(P.silver)}\nالأسعار بدون مصنعية أو ضريبة.`;
+  try{ await navigator.clipboard.writeText(msg); $('copyMsg').textContent = 'تم النسخ، الصقها في الواتساب.'; }
+  catch(e){ $('copyMsg').textContent = msg; }
+});
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
